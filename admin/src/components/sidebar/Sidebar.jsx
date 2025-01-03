@@ -17,6 +17,13 @@ export default function Sidebar() {
             <p>Product List</p>
             </div>
         </Link>
+        <Link to={'/listemails'} style={{ textDecoration: "none" }}>
+            <div className="sidebar-item">
+            <i className="fa-regular fa-envelope"></i>
+            <p>Newsletter Emails</p>
+            </div>
+        </Link>
+
     </div>
   )
 }

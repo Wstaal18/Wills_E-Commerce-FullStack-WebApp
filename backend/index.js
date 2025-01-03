@@ -313,3 +313,100 @@ app.listen(port, (error)=>{
         console.log("Error : "+error)
     }
 })
+
+// Schema for Newsletter Emails
+const Newsletter = mongoose.model("Newsletter", {
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+    date: {
+      type: Date,
+      default: Date.now,
+    },
+  });
+  
+  const nodemailer = require("nodemailer");
+
+  // Nodemailer transporter configuration
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: "staaldigital@gmail.com",
+        pass: "todt lety vlik cyun", // Replace with the App Password
+    },
+});
+
+
+  
+
+  // Function to send an automated email
+const sendThankYouEmail = (recipient) => {
+    const mailOptions = {
+      from: "staaldigital@gmail.com", // Sender email
+      to: recipient, // Recipient's email
+      subject: "Thank You for Subscribing to Staal Digital!",
+      text: "Thanks for subscribing to our newsletter! We hope to share some exciting deals with you soon.",
+    };
+  
+    transporter.sendMail(mailOptions, (error, info) => {
+      if (error) {
+        console.error("Error sending email: ", error);
+      } else {
+        console.log("Email sent: ", info.response);
+      }
+    });
+  };
+  
+  // Endpoint for subscribing to the newsletter
+app.post('/newsletter', async (req, res) => {
+    const { email } = req.body;
+  
+    if (!email) {
+      return res.status(400).json({ success: false, errors: "Email is required." });
+    }
+  
+    try {
+      const existingEmail = await Newsletter.findOne({ email });
+      if (existingEmail) {
+        return res.status(400).json({ success: false, errors: "This email is already subscribed." });
+      }
+  
+      const newsletterEntry = new Newsletter({ email });
+      await newsletterEntry.save();
+  
+      // Send thank-you email
+      sendThankYouEmail(email);
+  
+      res.json({ success: true, message: "Subscribed successfully!" });
+    } catch (error) {
+      console.error("Error saving newsletter email:", error);
+      res.status(500).json({ success: false, errors: "Internal server error." });
+    }
+  });
+
+  // Endpoint for getting all emails
+app.get('/allemails', async (req, res) => {
+    try {
+        let emails = await Newsletter.find({});
+        console.log("All Emails Fetched");
+        res.send(emails);
+    } catch (error) {
+        console.error("Error fetching emails: ", error);
+        res.status(500).send({ success: false, message: 'Error fetching emails' });
+    }
+});
+
+// Endpoint to remove email
+app.post('/removeemail', async (req, res) => {
+    try {
+      await Newsletter.findByIdAndDelete(req.body.emailId);
+      console.log("Email Removed");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing email:", error);
+      res.status(500).send({ success: false, message: 'Error removing email' });
+    }
+  });
+  

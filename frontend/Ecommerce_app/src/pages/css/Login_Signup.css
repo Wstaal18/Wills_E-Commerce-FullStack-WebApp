@@ -1,6 +1,6 @@
 .loginsignup{
     width: 100vh;
-    height: 80vh;
+    height: 120vh;
     background: #fce3fe;
     padding-top: 120px;
 }
@@ -140,13 +140,14 @@
 @media (max-width: 500px) {
     .loginsignup{
         width: 50vh;
-        height: 66vh;
+        height: 80vh;
     }
 
     .loginsignup-container{
-        margin: 0 30px;
-        max-width: 400px;
-        max-height: 550px;
+        margin:  0px 25px;
+        max-width: 325px;
+        max-height: 450px;
+        
     }
 
     .loginsignup-container h1{
