@@ -391,7 +391,7 @@ app.get('/allemails', async (req, res) => {
     try {
         let emails = await Newsletter.find({});
         console.log("All Emails Fetched");
-        res.send(emails);
+        res.send(emails);s
     } catch (error) {
         console.error("Error fetching emails: ", error);
         res.status(500).send({ success: false, message: 'Error fetching emails' });
@@ -409,4 +409,39 @@ app.post('/removeemail', async (req, res) => {
       res.status(500).send({ success: false, message: 'Error removing email' });
     }
   });
+
+  app.get('/allusers', async (req, res) => {
+    try {
+        const users = await Users.find({});
+        console.log("All Users Fetched");
+        res.json(users);
+    } catch (error) {
+        console.error("Error fetching users:", error);
+        res.status(500).send({ success: false, message: 'Error fetching users' });
+    }
+});
+
+app.post('/removeuser', async (req, res) => {
+  try {
+      await Users.findByIdAndDelete(req.body.userId);
+      console.log("User Removed");
+      res.json({ success: true });
+  } catch (error) {
+      console.error("Error removing user:", error);
+      res.status(500).send({ success: false, message: 'Error removing user' });
+  }
+});
+
+app.get('/userdata', fetchUser, async (req, res) => {
+  try {
+    const user = await Users.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ success: false, errors: 'User not found' });
+    }
+    res.json({ success: true, name: user.name });
+  } catch (error) {
+    console.error('Error fetching user data:', error);
+    res.status(500).json({ success: false, errors: 'Internal server error' });
+  }
+});
   

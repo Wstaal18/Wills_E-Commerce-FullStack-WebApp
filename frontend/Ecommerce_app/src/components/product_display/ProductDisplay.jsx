@@ -68,7 +68,7 @@ export default function ProductDisplay(props) {
                         </select>
                     </div>
                 </div>
-                <button onClick={() => { addToCart(product.id); }}>ADD TO CART</button>
+                <button onClick={() => { addToCart(product.id, productDetails.category); }}>ADD TO CART</button>
                 <p className='productdisplay-right-category'><span>Category:</span>  {product.product_category || 'No Category information available.'}</p>
                 <p className='productdisplay-right-category'><span>Tags :</span>  {product.tags || 'No Tags Available'}</p>
             </div>
